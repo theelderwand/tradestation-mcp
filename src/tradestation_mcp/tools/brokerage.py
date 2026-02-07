@@ -162,9 +162,7 @@ def register_brokerage_tools(mcp, ts_client):
         params: dict[str, Any] = {}
         if symbol:
             params["symbol"] = symbol
-        data = await ts_client.get(
-            f"/v3/brokerage/accounts/{resolved}/positions", params=params or None
-        )
+        data = await ts_client.get(f"/v3/brokerage/accounts/{resolved}/positions", params=params or None)
         return json.dumps(data, indent=2)
 
     # ── Get Orders ─────────────────────────────────────────────────
@@ -202,9 +200,7 @@ def register_brokerage_tools(mcp, ts_client):
         params: dict[str, Any] = {"pageSize": page_size}
         if next_token:
             params["nextToken"] = next_token
-        data = await ts_client.get(
-            f"/v3/brokerage/accounts/{resolved}/orders", params=params
-        )
+        data = await ts_client.get(f"/v3/brokerage/accounts/{resolved}/orders", params=params)
         return json.dumps(data, indent=2)
 
     # ── Get Orders by ID ───────────────────────────────────────────
@@ -226,9 +222,7 @@ def register_brokerage_tools(mcp, ts_client):
             JSON with matching Orders and any Errors.
         """
         resolved = await _resolve_accounts(accounts)
-        data = await ts_client.get(
-            f"/v3/brokerage/accounts/{resolved}/orders/{order_ids}"
-        )
+        data = await ts_client.get(f"/v3/brokerage/accounts/{resolved}/orders/{order_ids}")
         return json.dumps(data, indent=2)
 
     # ── Get Historical Orders ──────────────────────────────────────
@@ -266,9 +260,7 @@ def register_brokerage_tools(mcp, ts_client):
         params: dict[str, Any] = {"since": since, "pageSize": page_size}
         if next_token:
             params["nextToken"] = next_token
-        data = await ts_client.get(
-            f"/v3/brokerage/accounts/{resolved}/historicalorders", params=params
-        )
+        data = await ts_client.get(f"/v3/brokerage/accounts/{resolved}/historicalorders", params=params)
         return json.dumps(data, indent=2)
 
     # ── Get Historical Orders by ID ────────────────────────────────

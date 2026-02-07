@@ -22,8 +22,8 @@ from mcp.server.fastmcp import FastMCP
 
 from .auth import TokenManager
 from .client import TradeStationClient
-from .tools.market_data import register_market_data_tools
 from .tools.brokerage import register_brokerage_tools
+from .tools.market_data import register_market_data_tools
 from .tools.order_execution import register_order_execution_tools
 
 # ── Logging setup (MUST go to stderr, never stdout — stdout is MCP STDIO transport)
@@ -206,6 +206,7 @@ def daily_summary() -> str:
 
 
 # ── Entry point ────────────────────────────────────────────────────
+
 
 def _register_tools():
     """Initialize clients and register all MCP tools. Called once at startup."""

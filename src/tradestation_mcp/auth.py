@@ -7,14 +7,12 @@ Handles token exchange, refresh, and persistent storage.
 
 import json
 import logging
-import os
 import secrets
 import time
 import webbrowser
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from threading import Thread
-from urllib.parse import urlencode, urlparse, parse_qs
+from urllib.parse import parse_qs, urlencode, urlparse
 
 import httpx
 
@@ -193,9 +191,7 @@ class TokenManager:
         server.server_close()
 
         if _OAuthCallbackHandler.auth_error:
-            raise RuntimeError(
-                f"OAuth authorization failed: {_OAuthCallbackHandler.auth_error}"
-            )
+            raise RuntimeError(f"OAuth authorization failed: {_OAuthCallbackHandler.auth_error}")
 
         auth_code = _OAuthCallbackHandler.auth_code
         if not auth_code:
@@ -225,9 +221,7 @@ class TokenManager:
             )
 
         if resp.status_code != 200:
-            raise RuntimeError(
-                f"Token exchange failed ({resp.status_code}): {resp.text}"
-            )
+            raise RuntimeError(f"Token exchange failed ({resp.status_code}): {resp.text}")
 
         return resp.json()
 
@@ -254,9 +248,7 @@ class TokenManager:
             )
 
         if resp.status_code != 200:
-            raise RuntimeError(
-                f"Token refresh failed ({resp.status_code}): {resp.text}"
-            )
+            raise RuntimeError(f"Token refresh failed ({resp.status_code}): {resp.text}")
 
         return resp.json()
 
@@ -283,10 +275,7 @@ class TokenManager:
 
     def is_token_valid(self) -> bool:
         """Check if the current access token is still valid (with buffer)."""
-        return (
-            self._access_token is not None
-            and time.time() < (self._expires_at - TOKEN_REFRESH_BUFFER)
-        )
+        return self._access_token is not None and time.time() < (self._expires_at - TOKEN_REFRESH_BUFFER)
 
     def has_refresh_token(self) -> bool:
         """Check if a refresh token is available."""

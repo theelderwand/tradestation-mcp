@@ -146,7 +146,7 @@ class TradeStationClient:
                             break
                     raise TradeStationAPIError(
                         resp.status_code,
-                        f"Stream error {resp.status_code}: {error_desc}\n{body.decode(errors='replace')}"
+                        f"Stream error {resp.status_code}: {error_desc}\n{body.decode(errors='replace')}",
                     )
 
                 deadline = asyncio.get_event_loop().time() + duration_seconds

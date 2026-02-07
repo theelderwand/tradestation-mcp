@@ -211,9 +211,7 @@ def register_market_data_tools(mcp, ts_client):
         params: dict[str, Any] = {}
         if strike_price is not None:
             params["strikePrice"] = strike_price
-        data = await ts_client.get(
-            f"/v3/marketdata/options/expirations/{underlying}", params=params or None
-        )
+        data = await ts_client.get(f"/v3/marketdata/options/expirations/{underlying}", params=params or None)
         return json.dumps(data, indent=2)
 
     # ── Option Risk/Reward ─────────────────────────────────────────
@@ -292,9 +290,7 @@ def register_market_data_tools(mcp, ts_client):
             params["expiration"] = expiration
         if expiration2:
             params["expiration2"] = expiration2
-        data = await ts_client.get(
-            f"/v3/marketdata/options/strikes/{underlying}", params=params
-        )
+        data = await ts_client.get(f"/v3/marketdata/options/strikes/{underlying}", params=params)
         return json.dumps(data, indent=2)
 
     # ── Stream Option Chain ────────────────────────────────────────
