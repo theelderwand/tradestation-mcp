@@ -1,0 +1,76 @@
+[project]
+name = "tradestation-mcp"
+version = "1.0.0"
+description = "MCP Server for TradeStation API - Market Data, Brokerage, and Order Execution"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "theelderwand" },
+]
+keywords = [
+    "tradestation",
+    "mcp",
+    "model-context-protocol",
+    "trading",
+    "stocks",
+    "options",
+    "brokerage",
+    "market-data",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "build>=1.0",
+]
+
+[project.scripts]
+tradestation-mcp = "tradestation_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/theelderwand/tradestation-mcp"
+Repository = "https://github.com/theelderwand/tradestation-mcp"
+Issues = "https://github.com/theelderwand/tradestation-mcp/issues"
+Changelog = "https://github.com/theelderwand/tradestation-mcp/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
